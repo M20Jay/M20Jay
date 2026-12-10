@@ -51,8 +51,8 @@ Tunajijengea sisi wenyewe. 🇰🇪
 
 | Achievement | Detail |
 |-------------|--------|
-| 🎯 **Real-time fraud detection** | 284,807 transactions · Random Forest · Kafka streaming · 22ms API response · leakage-free evaluation and cost-based threshold (Phase 2, in progress) |
-| 💳 **Credit risk scoring + SHAP explainability** | XGBoost · SHAP waterfall per decision · audit-trail-friendly · ROC-AUC (0.703) being re-measured with leakage-free CV |
+| 🎯 **Real-time fraud detection** | 284,807 transactions · Random Forest · Kafka streaming · 22ms API response · sealed-test PR-AUC 0.879 (95% range 0.816-0.936), threshold fixed beforehand, model card and tests |
+| 💳 **Credit risk scoring + SHAP explainability** | XGBoost · SHAP waterfall per decision · audit-trail-friendly · sealed-test ROC-AUC 0.694 on 2014 loans (time-based split, calibrated) |
 | 📊 **Loan Portfolio at Scale** | 221,518 loans · BigQuery + dbt + Airbyte · 5-task Airflow DAG, fully automated · Looker Studio dashboard |
 | 🌍 **Deforestation Risk Classifier** | GFW satellite API · Random Forest · SageMaker Training Jobs · S3 Parquet · East Africa · scipy KS + PSI drift monitoring |
 | 🌍 **Environmental anomaly detection** | ARIMA RMSE 9.93 µg/m³ (beat LSTM 19.46, Prophet 22.05) · PM2.5 spike 469 µg/m³ detected · 11,998 OpenAQ readings |
@@ -70,10 +70,10 @@ Tunajijengea sisi wenyewe. 🇰🇪
 | Week | Project | Stack | Status |
 |------|---------|-------|--------|
 | **01** | Churn Prediction Pipeline | XGBoost · FastAPI · Docker · PostgreSQL · Grafana | ✅ [Repo](https://github.com/M20Jay/churn-prediction-pipeline) · 🔧 rigour re-run |
-| **02** | Real-Time Fraud Detection | Random Forest · Kafka · Redis · FastAPI · Docker · Grafana | ✅ [Repo](https://github.com/M20Jay/fraud-detection-pipeline) · 🔧 rigour re-run |
+| **02** | Real-Time Fraud Detection | Random Forest · Kafka · Redis · FastAPI · Docker · Grafana | ✅ [Repo](https://github.com/M20Jay/fraud-detection-pipeline) · ✅ rigour pass |
 | **03** | Customer Segmentation | KMeans · PCA · MLflow · Evidently · Streamlit · FastAPI · Docker | ✅ [Repo](https://github.com/M20Jay/customer-segmentation) |
 | **04** | RAG Document Search System *(evolving toward LangChain · FAISS · pgvector · RAGAS · Langfuse)* | LaBSE · ChromaDB · FastAPI · pypdf · Docker | ✅ [Repo](https://github.com/M20Jay/rag-unep-documents) |
-| **05** | Credit Risk Scoring + Propensity + RFM | XGBoost · SHAP · ADASYN · DVC · RFM · FastAPI · PostgreSQL · Grafana · Docker | ✅ [Repo](https://github.com/M20Jay/credit-risk-scoring-pipeline) · 🔧 rigour re-run |
+| **05** | Credit Risk Scoring + Propensity + RFM | XGBoost · SHAP · ADASYN · DVC · RFM · FastAPI · PostgreSQL · Grafana · Docker | ✅ [Repo](https://github.com/M20Jay/credit-risk-scoring-pipeline) · ✅ rigour pass |
 | **06** | Environmental Anomaly Detection + Time Series 🌍 | ARIMA · Prophet · LSTM (PyTorch) · Isolation Forest · Streamlit · FastAPI · Docker | ✅ [Repo](https://github.com/M20Jay/air-quality-anomaly-detection) |
 | **07** | Recommendation System | Item-CF · SVD · scikit-surprise · FastAPI · Streamlit · PostgreSQL · Docker | ✅ [Repo](https://github.com/M20Jay/recommendation-system) |
 | **08** | MLOps Automation | MLflow · DVC · Evidently AI · GitHub Actions · Prefect | ✅ Complete |
@@ -88,7 +88,7 @@ Tunajijengea sisi wenyewe. 🇰🇪
 
 | Step | Project | Stack | Status |
 |------|---------|-------|--------|
-| **2.1** | Evaluation rigour pass: churn, fraud, credit risk | StratifiedKFold · imblearn Pipeline · OOF thresholds · isotonic calibration · PR-AUC · cost-based threshold · sealed test · drift · tests + CI · model card | 🔧 In progress |
+| **2.1** | Evaluation rigour pass: churn, fraud, credit risk | StratifiedKFold · imblearn Pipeline · OOF thresholds · time-based splits · isotonic / Platt calibration · PR-AUC · cost-based threshold · sealed test · drift · tests + CI · model card | 🔧 In progress (2 of 3: fraud ✅ · credit risk ✅ · churn ⏳) |
 | **2.2** | Cloud architecture reference build: Terraform + ECS, private networking, managed data | Terraform · VPC (private subnets) · ALB · ECR · ECS Fargate · RDS · S3 · IAM · Secrets Manager · multi-AZ and cost notes · architecture diagram · teardown script | ⏳ Planned |
 | **2.3** | Data engineering core | SQL window functions · star schema + SCDs · dbt tests · Airflow · Great Expectations · lineage · data contracts · PySpark batch · Snowflake and BigQuery warehouse targets (dbt on both) | ⏳ Planned |
 | **2.4** | Kubernetes on EKS + Helm | Terraform EKS · Helm · probes · HPA + KEDA · RBAC + network policies · pod security basics + image scanning · break-and-recover drill | ⏳ Planned |
@@ -143,10 +143,11 @@ Tunajijengea sisi wenyewe. 🇰🇪
 
 End-to-end fraud scoring on 284,807 real card transactions: Kafka streams the transactions, Redis caches, FastAPI returns a fraud score in 22ms, and Grafana monitors the service.
 
-**Phase 2 rigour pass (in progress):**
+**Phase 2 rigour pass (done):**
 - Leakage-free evaluation: stratified cross-validation with resampling inside each fold; out-of-fold PR-AUC 0.846
 - Calibration checked: isotonic and Platt scaling did not beat the raw scores (PR-AUC 0.831 and 0.836 vs 0.846), so the raw scores are kept
-- Next: a cost-based alert threshold, because a missed fraud costs far more than a false alarm
+- Sealed test: 20% of rows held out and scored once, at a threshold fixed beforehand. PR-AUC 0.879 (95% range 0.816 to 0.936); a random guess scores 0.0017
+- Model card, tests and CI are in the repo
 
 *Outputs a fraud score designed to feed a case-management queue, not just a prediction.*
 
@@ -157,7 +158,7 @@ End-to-end fraud scoring on 284,807 real card transactions: Kafka streams the tr
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white)
 ![Grafana](https://img.shields.io/badge/Grafana-F46800?style=flat&logo=grafana&logoColor=white)
 
-> ✅ Built · 🔧 Rigour re-run in progress · Week 2 · [Repository](https://github.com/M20Jay/fraud-detection-pipeline)
+> ✅ Built · ✅ Rigour pass done · Week 2 · [Repository](https://github.com/M20Jay/fraud-detection-pipeline)
 
 ---
 
@@ -237,7 +238,7 @@ End-to-end environmental monitoring pipeline trained on 11,998 real PM2.5 sensor
 
 ### 💳 Project 5 — Credit Risk Scoring Pipeline *(Week 5)*
 **XGBoost · SHAP · ADASYN · DVC · RFM · FastAPI · PostgreSQL · Grafana · Docker · AWS EC2**
-Credit risk scoring for loan applicants — answers three questions simultaneously: Will they default? Will they accept the offer? How valuable are they? Built on 252,971 real LendingClub loans. ROC-AUC 0.703 (being re-measured with leakage-free cross-validation and calibration). SHAP explanation stored for every decision — an audit-trail-friendly design. Propensity scoring, RFM segmentation, 6-panel Grafana monitoring dashboard, PostgreSQL predictions storage.
+Credit risk scoring for loan applicants — answers three questions simultaneously: Will they default? Will they accept the offer? How valuable are they? Built on 252,971 real LendingClub loans. Re-evaluated with a time-based split and a sealed test on 2014 loans: ROC-AUC 0.694 (range 0.690-0.699), calibrated probabilities (predicted 20.5% vs actual 20.4% default rate). Includes a model card, tests and CI. SHAP explanation stored for every decision — an audit-trail-friendly design. Propensity scoring, RFM segmentation, 6-panel Grafana monitoring dashboard, PostgreSQL predictions storage.
 
 *Outputs a default probability designed to feed capital and pricing calculations, not just a scoring endpoint.*
 
@@ -251,7 +252,7 @@ Credit risk scoring for loan applicants — answers three questions simultaneous
 
 <img src="https://github.com/M20Jay/credit-risk-scoring-pipeline/raw/main/screenshots/shap_waterfall.png" width="65%" alt="SHAP Waterfall — Credit Risk Explainability"/>
 
-> ✅ Complete · Week 5 · [Repository](https://github.com/M20Jay/credit-risk-scoring-pipeline)
+> ✅ Complete · ✅ Rigour pass done · Week 5 · [Repository](https://github.com/M20Jay/credit-risk-scoring-pipeline)
 
 ---
 
