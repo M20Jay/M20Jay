@@ -69,7 +69,7 @@ Tunajijengea sisi wenyewe. 🇰🇪
 
 | Week | Project | Stack | Status |
 |------|---------|-------|--------|
-| **01** | Churn Prediction Pipeline | XGBoost · FastAPI · Docker · PostgreSQL · Grafana | ✅ [Repo](https://github.com/M20Jay/churn-prediction-pipeline) · 🔧 rigour re-run |
+| **01** | Churn Prediction Pipeline | XGBoost · FastAPI · Docker · PostgreSQL · Grafana | ✅ [Repo](https://github.com/M20Jay/churn-prediction-pipeline) · ✅ rigour pass |
 | **02** | Real-Time Fraud Detection | Random Forest · Kafka · Redis · FastAPI · Docker · Grafana | ✅ [Repo](https://github.com/M20Jay/fraud-detection-pipeline) · ✅ rigour pass |
 | **03** | Customer Segmentation | KMeans · PCA · MLflow · Evidently · Streamlit · FastAPI · Docker | ✅ [Repo](https://github.com/M20Jay/customer-segmentation) |
 | **04** | RAG Document Search System *(evolving toward LangChain · FAISS · pgvector · RAGAS · Langfuse)* | LaBSE · ChromaDB · FastAPI · pypdf · Docker | ✅ [Repo](https://github.com/M20Jay/rag-unep-documents) |
@@ -88,7 +88,7 @@ Tunajijengea sisi wenyewe. 🇰🇪
 
 | Step | Project | Stack | Status |
 |------|---------|-------|--------|
-| **2.1** | Evaluation rigour pass: churn, fraud, credit risk | StratifiedKFold · imblearn Pipeline · OOF thresholds · time-based splits · isotonic / Platt calibration · PR-AUC · cost-based threshold · sealed test · drift · tests + CI · model card | 🔧 In progress (2 of 3: fraud ✅ · credit risk ✅ · churn ⏳) |
+| **2.1** | Evaluation rigour pass: churn, fraud, credit risk | StratifiedKFold · imblearn Pipeline · OOF thresholds · time-based splits · isotonic / Platt calibration · PR-AUC · cost-based threshold · sealed test · drift · tests + CI · model card | ✅ Done (churn ✅ · fraud ✅ · credit risk ✅) |
 | **2.2** | Cloud architecture reference build: Terraform + ECS, private networking, managed data | Terraform · VPC (private subnets) · ALB · ECR · ECS Fargate · RDS · S3 · IAM · Secrets Manager · multi-AZ and cost notes · architecture diagram · teardown script | ⏳ Planned |
 | **2.3** | Data engineering core | SQL window functions · star schema + SCDs · dbt tests · Airflow · Great Expectations · lineage · data contracts · PySpark batch · Snowflake and BigQuery warehouse targets (dbt on both) | ⏳ Planned |
 | **2.4** | Kubernetes on EKS + Helm | Terraform EKS · Helm · probes · HPA + KEDA · RBAC + network policies · pod security basics + image scanning · break-and-recover drill | ⏳ Planned |
