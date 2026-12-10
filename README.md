@@ -13,7 +13,7 @@ I build the layer around the model: fraud scores shaped for case management, cre
 
 Same discipline every time: the right metric, leakage-free evaluation, monitoring, and an honest answer to "what happens to this score after it's produced?"
 
-Now: hardening my fraud, churn and credit-risk models (leakage-free evaluation, calibration, cost-based thresholds). Next: cloud architecture, LLM and agent systems with evals and guardrails, then fraud and identity AI.
+Done: re-evaluated my fraud, churn and credit-risk models (leakage-free evaluation, calibration, cost-based thresholds, sealed tests, model cards). Next: cloud architecture, LLM and agent systems with evals and guardrails, then fraud and identity AI.
 
 Tunajijengea sisi wenyewe. 🇰🇪
 
@@ -32,7 +32,7 @@ Tunajijengea sisi wenyewe. 🇰🇪
 
 📍 **Nairobi, Kenya** &nbsp;|&nbsp; ✉️ [ngangam93@gmail.com](mailto:ngangam93@gmail.com)
 
-🔭 **Now:** Phase 2 — hardening churn, fraud and credit risk (leakage-free CV, out-of-fold thresholds, calibration)
+🔭 **Now:** Phase 2 — step 2.1 done (churn, fraud and credit risk re-evaluated)
 🌱 **Next:** Terraform + ECS, then Kubernetes
 
 </td>
@@ -63,7 +63,7 @@ Tunajijengea sisi wenyewe. 🇰🇪
 
 ## 🚀 Production ML Systems
 
-*12 end-to-end ML systems on real data, from fraud and credit risk to air quality and satellite forest monitoring. Phase 2 is in progress: re-measuring the core models with leakage-free evaluation.*
+*12 end-to-end ML systems on real data, from fraud and credit risk to air quality and satellite forest monitoring. Phase 2 is in progress: the core models are re-evaluated with leakage-free evaluation and sealed tests (step 2.1 done); cloud architecture is next.*
 
 ![Progress](https://geps.dev/progress/40?successColor=4169E1) **Phase 1 complete — 12 systems shipped · Phase 2 in progress**
 
